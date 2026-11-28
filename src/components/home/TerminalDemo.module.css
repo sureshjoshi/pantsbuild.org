@@ -1,0 +1,145 @@
+.terminal {
+  color-scheme: only dark;
+  accent-color: #55acee;
+  border-radius: 0.75rem;
+  background-color: #0f172a;
+  border: 1px solid #243247;
+  overflow: clip;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] .terminal {
+  background-color: #0b101b;
+  border-color: #263449;
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 0.55rem;
+  padding-inline: 0.9rem;
+  background-color: #162033;
+  border-block-end: 1px solid #243247;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.4rem;
+  flex: none;
+}
+
+.dotRed,
+.dotYellow,
+.dotGreen {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotRed {
+  background-color: #f87171;
+}
+
+.dotYellow {
+  background-color: #fbbf24;
+}
+
+.dotGreen {
+  background-color: #34d399;
+}
+
+.title {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.body {
+  padding: 0.95rem 1.05rem;
+  overflow-x: auto;
+}
+
+.commandRow {
+  display: flex;
+  gap: 0.55rem;
+  margin-block-end: 0.75rem;
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.prompt {
+  color: #55acee;
+  flex: none;
+  user-select: none;
+}
+
+.command {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.outputList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.outputRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  row-gap: 0.15rem;
+}
+
+.check {
+  color: #34d399;
+  font-weight: 700;
+  flex: none;
+}
+
+.target {
+  color: #e2e8f0;
+}
+
+.meta {
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  background-color: rgba(85, 172, 238, 0.15);
+  border: 1px solid rgba(85, 172, 238, 0.35);
+  border-radius: 999px;
+  padding-block: 0.04rem;
+  padding-inline: 0.45rem;
+}
+
+.summary {
+  margin-block-start: 0.8rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid #243247;
+  color: #34d399;
+  font-size: 0.76rem;
+}
+
+@media (forced-colors: active) {
+  .terminal,
+  .badge {
+    border-color: CanvasText;
+  }
+}

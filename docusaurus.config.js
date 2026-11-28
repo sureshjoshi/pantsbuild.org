@@ -64,7 +64,7 @@ const config = {
   clientModules: ["./src/js/redirectCodeFragment.js"],
 
   future: {
-    experimental_faster: true,
+    faster: true,
     v4: true,
   },
 
@@ -118,6 +118,25 @@ const config = {
         remarkPlugins: [captionedCode, tabBlocks],
         routeBasePath: "/",
         sidebarPath: require.resolve("./sidebars.js"),
+        async sidebarItemsGenerator({ defaultSidebarItemsGenerator, ...args }) {
+          const items = await defaultSidebarItemsGenerator(args);
+          // Keep the large Reference sidebar collapsible while keeping user & plugin docs expanded.
+          if (args.item.dirName === "reference") {
+            return items;
+          }
+          const makeNonCollapsible = (list) =>
+            list.map((entry) =>
+              entry.type === "category"
+                ? {
+                    ...entry,
+                    collapsible: false,
+                    collapsed: false,
+                    items: makeNonCollapsible(entry.items),
+                  }
+                : entry
+            );
+          return makeNonCollapsible(items);
+        },
         versions: Object.fromEntries(
           allVersionsDetails.map(({ isCurrent, shortVersion, config }) => [
             isCurrent ? "current" : shortVersion,
@@ -157,14 +176,6 @@ const config = {
         },
       },
     ],
-    function disableExpensiveBundlerOptimizationPlugin() {
-      return {
-        name: "disable-expensive-bundler-optimizations",
-        configureWebpack(_config) {
-          return { optimization: { concatenateModules: false } };
-        },
-      };
-    },
   ],
 
   presets: [
@@ -190,10 +201,24 @@ const config = {
 
   themeConfig: {
     image: "img/social-card.png",
+    metadata: [{ name: "color-scheme", content: "light dark" }],
+    colorMode: {
+      defaultMode: "light",
+      respectPrefersColorScheme: true,
+    },
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 4,
+    },
+    docs: {
+      sidebar: {
+        hideable: true,
+      },
+    },
     navbar: {
       title: "Pantsbuild",
       logo: {
-        alt: "My Site Logo",
+        alt: "Pantsbuild logo",
         src: "img/logo.svg",
       },
       items: [
@@ -201,7 +226,13 @@ const config = {
           type: "docSidebar",
           position: "left",
           sidebarId: "docsSidebar",
-          label: "Docs",
+          label: "Using Pants",
+        },
+        {
+          type: "docSidebar",
+          position: "left",
+          sidebarId: "extendingSidebar",
+          label: "Extending Pants",
         },
         {
           type: "docSidebar",
@@ -222,28 +253,16 @@ const config = {
           ],
         },
         {
-          type: "dropdown",
-          label: "Slack",
+          to: "/slack",
           position: "right",
-          items: [
-            {
-              label: "Workspace",
-              href: "https://pantsbuild.slack.com",
-            },
-            {
-              label: "Workspace Invite",
-              href: "https://docs.google.com/forms/d/e/1FAIpQLSf9zgf-MXRnVDJbrVEST3urqneq7LCcy0zw8qU-GH4hPMn52A/viewform?usp=sf_link",
-            },
-            {
-              label: "Linen Mirror",
-              href: "https://chat.pantsbuild.org",
-            },
-          ],
+          className: "navbar-icon-link navbar-slack-link",
+          "aria-label": "Pants Slack community",
         },
         {
           href: "https://github.com/pantsbuild/pants",
-          label: "GitHub",
           position: "right",
+          className: "navbar-icon-link navbar-github-link",
+          "aria-label": "GitHub repository",
         },
         {
           type: "search",
@@ -279,6 +298,10 @@ const config = {
           title: "Connect",
           items: [
             {
+              label: "Slack",
+              to: "/slack",
+            },
+            {
               label: "GitHub",
               href: "https://github.com/pantsbuild/pants",
             },
@@ -305,7 +328,7 @@ const config = {
             },
             {
               label: "Sponsors",
-              href: "/sponsors",
+              to: "/sponsors",
             },
             {
               label: "Privacy Policy",
@@ -326,27 +349,27 @@ const config = {
           items: [
             {
               label: "Getting Help",
-              href: "/community/getting-help",
+              to: "/community/getting-help",
             },
             {
               label: "Members",
-              href: "/community/members",
+              to: "/community/members",
             },
             {
               label: "Code of Conduct",
-              href: "/community/code-of-conduct",
+              to: "/community/code-of-conduct",
             },
             {
               label: "Meet the Team",
-              href: "/community/meet-the-team",
+              to: "/community/meet-the-team",
             },
             {
               label: "Maintainers",
-              href: "/community/maintainers",
+              to: "/community/maintainers",
             },
             {
               label: "Contentious Decisions",
-              href: "/community/contentious-decisions",
+              to: "/community/contentious-decisions",
             },
           ],
         },

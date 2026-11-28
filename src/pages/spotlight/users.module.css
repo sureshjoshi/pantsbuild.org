@@ -1,13 +1,73 @@
-.userLogo {
-  margin-top: auto;
-  margin-bottom: auto;
+.header {
+  text-align: center;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  margin-block: 2.5rem 2.25rem;
+}
+
+.subtitle {
+  margin-block: 0.75rem 1.35rem;
+  font-size: 1.02rem;
+  color: var(--pants-text-secondary);
+}
+
+.usersGrid {
+  list-style: none;
+  margin: 0 auto 3.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 1rem;
+}
+
+.userCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 6rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.7rem;
+  background-color: #ffffff;
+  border: 1px solid var(--pants-border);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.userCard:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--pants-shadow-md);
+  text-decoration: none;
+}
+
+[data-theme="dark"] .userCard {
+  background-color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.userLogoImg {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
 }
 
 .bigOrg {
-  font-size: 4rem;
-  color: black;
+  font-size: 2.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #0f172a;
 }
 
-[data-theme="dark"] .usersContainer {
-  background-color: rgb(200, 200, 200);
+@media (forced-colors: active) {
+  .userCard {
+    border-color: CanvasText;
+  }
+
+  .userCard:hover {
+    border-color: Highlight;
+  }
 }

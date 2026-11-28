@@ -1,0 +1,42 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 1.1rem;
+  margin-block: 1.75rem 2rem;
+}
+
+.card {
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 0.65rem;
+  padding: 1.35rem;
+  border-radius: 0.75rem;
+  background-color: var(--pants-surface-1);
+  border: 1px solid var(--pants-border);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--pants-text-secondary);
+}
+
+.card :global(.button) {
+  justify-self: start;
+  margin-block-start: 0.35rem;
+}
+
+@media (forced-colors: active) {
+  .card {
+    border-color: CanvasText;
+  }
+}

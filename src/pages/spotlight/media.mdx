@@ -8,7 +8,7 @@ export function Card({ children, header, date, href, title, extraLink }) {
         <Heading as="h3" className="margin-bottom--xs">
           {header}
         </Heading>
-        <small class="avatar__subtitle">
+        <small className="avatar__subtitle">
           {date && <span>{date} &nbsp;</span>}
           <Link to={href}>{title ? `"${title}"` : href}</Link>
 
@@ -22,7 +22,7 @@ export function Card({ children, header, date, href, title, extraLink }) {
           )}
         </small>
       </div>
-      <div class="card__body">{children}</div>
+      <div className="card__body">{children}</div>
     </div>
 
 );
@@ -39,7 +39,7 @@ Learn more about Pants and related topics from these talks, posts and podcasts f
 <Card
   header="Tweag"
   date="January 3, 2023"
-  href="https://blog.pantsbuild.org/tweag-case-study/"
+  href="/blog/2023/01/03/tweag-case-study"
   title="From adopting Pants, to generalizing our CI to multiple Python versions"
 >
   Describes why and how the maintainers of Bazel's Haskell rules chose to use
@@ -49,7 +49,7 @@ Learn more about Pants and related topics from these talks, posts and podcasts f
 <Card
   header="Oxbotica"
   date="November 4, 2022"
-  href="https://blog.pantsbuild.org/introducing-pants-to-oxbotica/"
+  href="/blog/2022/11/04/introducing-pants-to-oxbotica"
   title="Introducing Pants to Oxbotica"
 >
   Self-driving vehicle company's successful journey to adopting Pants locally
@@ -89,15 +89,15 @@ Learn more about Pants and related topics from these talks, posts and podcasts f
   through the process of migrating off Bazel, where they maintained 19,000 lines
   of BUILD file metadata, to Pants where that was slashed to 2,400 lines thanks
   to [dependency
-  inference](/docs/introduction/how-does-pants-work#dependency-inference). CI
-  build time for PRs dropped from 10-12 minutes with Bazel to under 4 minutes
+  inference](/stable/docs/introduction/how-does-pants-work#dependency-inference).
+  CI build time for PRs dropped from 10-12 minutes with Bazel to under 4 minutes
   with Pants.
 </Card>
 
 <Card
   header="Astranis Space Technologies"
   date="August 12, 2022"
-  href="https://blog.pantsbuild.org/astranis-case-study-wrangling-python-in-a-monorepo/"
+  href="/blog/2022/08/12/astranis-case-study-wrangling-python-in-a-monorepo"
   title="Astranis Case Study: Wrangling Python In a Monorepo"
 >
   > ...We found it incredibly easy to hook in our existing remote caching

@@ -1,12 +1,17 @@
+import React from "react";
 import CodeBlock from "@theme/CodeBlock";
+import styles from "./styles.module.css";
+
 export default function BuildFileSymbol({ name, signature, children }) {
   return (
-    <div className="margin-bottom--lg">
-      <CodeBlock language="python">
-        {/* if there's no signature, the BUILD file symbol is just a constant... but we don't currently have any info about what that constant is */}
-        {signature ? `def ${name}${signature}: ...` : `${name} = ...`}
-      </CodeBlock>
-      {children}
+    <div className={styles.entry}>
+      <div className={styles.codeWrap}>
+        <CodeBlock language="python">
+          {/* if there's no signature, the BUILD file symbol is just a constant... but we don't currently have any info about what that constant is */}
+          {signature ? `def ${name}${signature}: ...` : `${name} = ...`}
+        </CodeBlock>
+      </div>
+      {children && <div className={styles.body}>{children}</div>}
     </div>
   );
 }

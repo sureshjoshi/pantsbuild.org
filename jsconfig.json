@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "checkJs": true,
-    "jsx": "react-native",
+    "jsx": "react-jsx",
     "resolveJsonModule": true
   },
   "exclude": [".docusaurus", "build", "node_modules"]

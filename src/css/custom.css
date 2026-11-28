@@ -1,32 +1,1078 @@
+/* ==========================================================================
+ * Pantsbuild Design System — Vanilla CSS on top of Docusaurus Infima
+ * ========================================================================== */
+
 :root {
-  --ifm-color-primary: #55acff;
-  --ifm-color-primary-dark: #339bff;
-  --ifm-color-primary-darker: #2293ff;
-  --ifm-color-primary-darkest: #007aee;
-  --ifm-color-primary-light: #77bdff;
-  --ifm-color-primary-lighter: #88c5ff;
-  --ifm-color-primary-lightest: #bbdeff;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --pants-reference-option-repr: #7c1dc8;
+  color-scheme: light dark;
+
+  /* Accessible Cobalt primary (5.3:1 on white); iconic Pants sky-blue for accents */
+  --ifm-color-primary: #0b6bcb;
+  --ifm-color-primary-dark: #095db3;
+  --ifm-color-primary-darker: #0855a3;
+  --ifm-color-primary-darkest: #064382;
+  --ifm-color-primary-light: #1e7ee0;
+  --ifm-color-primary-lighter: #338ee8;
+  --ifm-color-primary-lightest: #55acee;
+
+  /* Semantic Pants tokens (light mode) */
+  --pants-brand-sky: #55acee;
+  --pants-surface-0: #ffffff;
+  --pants-surface-1: #f8fafc;
+  --pants-surface-2: #f1f5f9;
+  --pants-border: #e2e8f0;
+  --pants-border-strong: #cbd5e1;
+  --pants-text-primary: #0f172a;
+  --pants-text-secondary: #475569;
+  --pants-text-muted: #64748b;
+  --pants-accent-soft: rgba(11, 107, 203, 0.08);
+  --pants-accent-border: rgba(11, 107, 203, 0.24);
+  --pants-selection-bg: rgba(11, 107, 203, 0.18);
+  --pants-navbar-bg: rgba(255, 255, 255, 0.86);
+  --pants-code-inline-bg: #f1f5f9;
+  --pants-code-inline-border: #e2e8f0;
+  --pants-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --pants-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --pants-reference-option-repr: #7c3aed;
+
+  /* Infima surface & text integration */
+  --ifm-background-color: var(--pants-surface-0);
+  --ifm-background-surface-color: var(--pants-surface-1);
+  --ifm-font-color-base: var(--pants-text-primary);
+  --ifm-font-color-secondary: var(--pants-text-secondary);
+  --ifm-heading-color: var(--pants-text-primary);
+  --ifm-toc-border-color: var(--pants-border);
+  --ifm-hr-border-color: var(--pants-border);
+  --ifm-color-emphasis-200: var(--pants-border);
+  --ifm-color-emphasis-300: var(--pants-border-strong);
+
+  /* Typography */
+  --ifm-font-family-base:
+    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ifm-font-family-monospace:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+  --ifm-line-height-base: 1.7;
+  --ifm-heading-font-weight: 650;
+  --ifm-h1-font-size: clamp(1.75rem, 1.55rem + 0.8vw, 2.1rem);
+  --ifm-h2-font-size: 1.4rem;
+  --ifm-h3-font-size: 1.15rem;
+  --ifm-code-font-size: 0.875em;
+  --ifm-code-border-radius: 0.375rem;
+  --ifm-code-padding-vertical: 0.1rem;
+  --ifm-code-padding-horizontal: 0.36rem;
+
+  /* Chrome & spacing */
+  --ifm-global-radius: 0.5rem;
+  --ifm-navbar-height: 3.75rem;
+  --ifm-navbar-shadow: none;
+  --ifm-menu-color: #334155;
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-menu-color-background-active: var(--pants-accent-soft);
+  --ifm-menu-color-background-hover: rgba(15, 23, 42, 0.04);
+  --ifm-table-border-color: var(--pants-border);
+  --ifm-table-stripe-background: rgba(248, 250, 252, 0.7);
+  --ifm-table-head-background: var(--pants-surface-1);
+  --docusaurus-highlighted-code-line-bg: rgba(85, 172, 238, 0.16);
+
+  /* Algolia DocSearch v4 tokens (replaces default indigo/purple palette) */
+  --docsearch-primary-color: var(--ifm-color-primary);
+  --docsearch-soft-primary-color: var(--pants-accent-soft);
+  --docsearch-highlight-color: var(--ifm-color-primary);
+  --docsearch-focus-color: var(--ifm-color-primary);
+  --docsearch-logo-color: var(--pants-text-muted);
+  --docsearch-text-color: var(--pants-text-primary);
+  --docsearch-secondary-text-color: var(--pants-text-secondary);
+  --docsearch-muted-color: var(--pants-text-muted);
+  --docsearch-muted-color-darker: rgba(15, 23, 42, 0.16);
+  --docsearch-subtle-color: var(--pants-border);
+  --docsearch-icon-color: var(--pants-text-muted);
+  --docsearch-background-color: var(--pants-surface-2);
+  --docsearch-border-radius: 0.5rem;
+  --docsearch-container-background: rgba(15, 23, 42, 0.48);
+  --docsearch-modal-width: 640px;
+  --docsearch-modal-background: var(--pants-surface-1);
+  --docsearch-modal-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.18), 0 0 0 1px var(--pants-border);
+  --docsearch-searchbox-background: var(--pants-surface-0);
+  --docsearch-searchbox-focus-background: var(--pants-surface-0);
+  --docsearch-hit-color: var(--pants-text-primary);
+  --docsearch-hit-background: var(--pants-surface-0);
+  --docsearch-hit-highlight-color: var(--pants-accent-soft);
+  --docsearch-key-background: var(--pants-surface-0);
+  --docsearch-key-color: var(--pants-text-muted);
+  --docsearch-key-pressed-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+  --docsearch-footer-background: var(--pants-surface-0);
+  --docsearch-footer-shadow: 0 -1px 0 0 var(--pants-border);
+  --docsearch-search-button-background: var(--pants-surface-1);
+  --docsearch-search-button-text-color: var(--pants-text-secondary);
+
+  /* Embedded core UI icon tokens (render on first paint via CSS mask + currentColor) */
+  --icon-github: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E");
+  --icon-slack: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='currentColor' d='M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.122 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z'/%3E%3C/svg%3E");
+
+  accent-color: var(--ifm-color-primary);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --ifm-color-primary: #55acff;
-  --ifm-color-primary-dark: #339bff;
-  --ifm-color-primary-darker: #2293ff;
-  --ifm-color-primary-darkest: #007aee;
-  --ifm-color-primary-light: #77bdff;
-  --ifm-color-primary-lighter: #88c5ff;
-  --ifm-color-primary-lightest: #bbdeff;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --pants-reference-option-repr: #ab5ee8;
+  color-scheme: dark;
+
+  /* Pants sky blue shines natively on deep slate (~7.6:1 contrast) */
+  --ifm-color-primary: #55acee;
+  --ifm-color-primary-dark: #389de9;
+  --ifm-color-primary-darker: #2895e7;
+  --ifm-color-primary-darkest: #167ac6;
+  --ifm-color-primary-light: #72bbf1;
+  --ifm-color-primary-lighter: #82c3f3;
+  --ifm-color-primary-lightest: #afd8f8;
+
+  /* Semantic Pants tokens (dark mode) */
+  --pants-brand-sky: #55acee;
+  --pants-surface-0: #0d1117;
+  --pants-surface-1: #141a23;
+  --pants-surface-2: #1c2432;
+  --pants-border: #243042;
+  --pants-border-strong: #33435b;
+  --pants-text-primary: #e6edf3;
+  --pants-text-secondary: #9fb0c7;
+  --pants-text-muted: #7b8da6;
+  --pants-accent-soft: rgba(85, 172, 238, 0.13);
+  --pants-accent-border: rgba(85, 172, 238, 0.3);
+  --pants-selection-bg: rgba(85, 172, 238, 0.28);
+  --pants-navbar-bg: rgba(13, 17, 23, 0.84);
+  --pants-code-inline-bg: #1c2432;
+  --pants-code-inline-border: #2c3a4f;
+  --pants-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --pants-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --pants-reference-option-repr: #c084fc;
+
+  --ifm-menu-color: #cbd5e1;
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
+  --ifm-table-stripe-background: rgba(20, 26, 35, 0.65);
+  --docusaurus-highlighted-code-line-bg: rgba(85, 172, 238, 0.2);
+
+  accent-color: var(--ifm-color-primary);
 }
 
+/* Match DocSearch v4's html[data-theme=dark] specificity for dark modal & button tokens */
+html[data-theme="dark"] {
+  --docsearch-primary-color: var(--ifm-color-primary);
+  --docsearch-soft-primary-color: var(--pants-accent-soft);
+  --docsearch-highlight-color: var(--ifm-color-primary);
+  --docsearch-focus-color: var(--ifm-color-primary);
+  --docsearch-logo-color: var(--pants-text-muted);
+  --docsearch-text-color: var(--pants-text-primary);
+  --docsearch-secondary-text-color: var(--pants-text-secondary);
+  --docsearch-muted-color: var(--pants-text-muted);
+  --docsearch-muted-color-darker: rgba(148, 163, 184, 0.2);
+  --docsearch-subtle-color: var(--pants-border);
+  --docsearch-icon-color: var(--pants-text-muted);
+  --docsearch-background-color: var(--pants-surface-2);
+  --docsearch-container-background: rgba(2, 6, 14, 0.72);
+  --docsearch-modal-background: var(--pants-surface-1);
+  --docsearch-modal-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--pants-border);
+  --docsearch-searchbox-background: var(--pants-surface-0);
+  --docsearch-searchbox-focus-background: var(--pants-surface-0);
+  --docsearch-hit-color: var(--pants-text-primary);
+  --docsearch-hit-background: var(--pants-surface-0);
+  --docsearch-hit-highlight-color: var(--pants-accent-soft);
+  --docsearch-key-background: var(--pants-surface-2);
+  --docsearch-key-color: var(--pants-text-secondary);
+  --docsearch-key-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  --docsearch-footer-background: var(--pants-surface-0);
+  --docsearch-footer-shadow: 0 -1px 0 0 var(--pants-border);
+  --docsearch-search-button-background: var(--pants-surface-1);
+  --docsearch-search-button-text-color: var(--pants-text-secondary);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--pants-selection-bg);
+  color: var(--pants-text-primary);
+}
+
+/* Accessible keyboard focus indicator across interactive elements */
+:where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+ * Navbar
+ * ========================================================================== */
+
+.navbar {
+  background-color: var(--pants-navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--pants-border);
+}
+
+.navbar__brand {
+  gap: 0.25rem;
+}
+
+.navbar__title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 0.4rem;
+  padding-block: 0.35rem;
+  padding-inline: 0.65rem;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.navbar__link:hover {
+  background-color: var(--ifm-menu-color-background-hover);
+}
+
+.navbar__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Icon-only navbar links (CSS mask + currentColor + forced-colors safe) */
+.navbar-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 2.25rem;
+  padding: 0.35rem;
+  color: var(--ifm-navbar-link-color);
+}
+
+.navbar-icon-link::before {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  mask: var(--navbar-icon) no-repeat center / contain;
+  flex: none;
+  pointer-events: none;
+  forced-color-adjust: none;
+}
+
+.navbar-github-link {
+  --navbar-icon: var(--icon-github);
+}
+
+.navbar-slack-link {
+  --navbar-icon: var(--icon-slack);
+}
+
+.navbar-icon-link:hover {
+  color: var(--ifm-color-primary);
+}
+
+.navbar-sidebar .navbar-icon-link {
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+
+.navbar-sidebar .navbar-github-link::after {
+  content: "GitHub" / "";
+  font-weight: 500;
+}
+
+.navbar-sidebar .navbar-slack-link::after {
+  content: "Slack" / "";
+  font-weight: 500;
+}
+
+.dropdown__menu {
+  background-color: var(--pants-surface-0);
+  border: 1px solid var(--pants-border);
+  border-radius: 0.625rem;
+  box-shadow: var(--pants-shadow-md);
+  padding: 0.4rem;
+}
+
+.dropdown__link {
+  border-radius: 0.375rem;
+  font-size: 0.88rem;
+  padding-block: 0.4rem;
+  padding-inline: 0.65rem;
+}
+
+.dropdown-separator {
+  margin-block: 0.35rem;
+  margin-inline: 0;
+  border-color: var(--pants-border);
+}
+
+/* Algolia DocSearch button & modal refinement */
+.navbar .DocSearch-Button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 2.15rem;
+  block-size: auto;
+  padding-block: 0.25rem;
+  padding-inline: 0.65rem 0.4rem;
+  border: 1px solid var(--pants-border-strong);
+  border-radius: 0.5rem;
+  background-color: var(--pants-surface-1);
+  color: var(--pants-text-secondary);
+  font-family: var(--ifm-font-family-base);
+  box-shadow: var(--pants-shadow-sm);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+@media (min-width: 997px) {
+  .navbar .DocSearch-Button {
+    min-inline-size: 12.5rem;
+  }
+}
+
+.navbar .DocSearch-Button:hover {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--pants-surface-0);
+  color: var(--pants-text-primary);
+  box-shadow: var(--pants-shadow-sm);
+}
+
+html[data-theme="dark"] .navbar .DocSearch-Button:hover {
+  background-color: var(--pants-surface-2);
+}
+
+.navbar .DocSearch-Button:active {
+  background-color: var(--pants-surface-2);
+}
+
+.navbar .DocSearch-Button:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+  border-color: var(--ifm-color-primary);
+}
+
+.navbar .DocSearch-Button-Container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.navbar .DocSearch-Search-Icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--pants-text-muted);
+  stroke-width: 1.8;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+
+.navbar .DocSearch-Button:hover .DocSearch-Search-Icon,
+.navbar .DocSearch-Button:focus-visible .DocSearch-Search-Icon {
+  color: var(--ifm-color-primary);
+}
+
+.navbar .DocSearch-Button-Placeholder {
+  font-size: 0.84rem;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  padding-inline: 0;
+  color: inherit;
+}
+
+.navbar .DocSearch-Button-Keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: auto;
+}
+
+.navbar .DocSearch-Button-Key,
+.navbar .DocSearch-Button-Key--ctrl,
+.navbar .DocSearch-Button-Key:first-child {
+  box-sizing: border-box;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  inline-size: auto;
+  min-inline-size: 1.35rem;
+  block-size: auto;
+  min-block-size: 1.35rem;
+  padding-block: 0.15rem;
+  padding-inline: 0.32rem;
+  margin-inline-end: 0;
+  border-radius: 0.3rem;
+  border: 1px solid var(--pants-border);
+  background: var(--docsearch-key-background);
+  color: var(--docsearch-key-color);
+}
+
+@media (max-width: 768px) {
+  .navbar .DocSearch-Button {
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+    padding: 0.35rem;
+    justify-content: center;
+    gap: 0;
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .navbar .DocSearch-Button:hover {
+    border-color: transparent;
+    background-color: var(--ifm-menu-color-background-hover);
+    box-shadow: none;
+  }
+
+  .navbar .DocSearch-Search-Icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--ifm-navbar-link-color);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navbar .DocSearch-Button {
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease,
+      scale 120ms ease;
+  }
+
+  .navbar .DocSearch-Button:active {
+    scale: 0.98;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .navbar .DocSearch-Button {
+    border-color: var(--pants-text-muted);
+  }
+}
+
+/* Search modal polish (desktop rounded palette; mobile stays full-screen) */
+@media (min-width: 769px) {
+  .DocSearch-Modal {
+    border-radius: 0.75rem;
+    border: 1px solid var(--pants-border);
+    overflow: hidden;
+  }
+}
+
+.DocSearch-Form {
+  border-radius: 0;
+  padding-inline: 1rem;
+  transition: border-color 150ms ease;
+}
+
+.DocSearch-Form:focus-within {
+  border-block-end-color: var(--ifm-color-primary);
+  box-shadow: inset 0 -1px 0 0 var(--ifm-color-primary);
+}
+
+.DocSearch-Input {
+  font-size: 1rem;
+  font-weight: 400;
+  padding-block-start: 0;
+}
+
+.DocSearch-Hit a {
+  border: 1px solid var(--pants-border);
+  border-radius: 0.5rem;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+
+.DocSearch-Hit[aria-selected="true"] a {
+  border-color: var(--ifm-color-primary);
+}
+
+.DocSearch-Footer {
+  border-radius: 0;
+}
+
+.DocSearch-Commands-Key {
+  box-sizing: border-box;
+  border: 1px solid var(--pants-border);
+  border-radius: 0.3rem;
+  background-color: var(--docsearch-key-background);
+  color: var(--docsearch-key-color);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  width: auto;
+  min-width: 1.4rem;
+  height: auto;
+  min-height: 1.35rem;
+  padding: 0.1rem 0.32rem;
+}
+
+/* ==========================================================================
+ * Docs Sidebar & Right TOC — Expanded, Tightened Continuous-Rail Nav
+ * ========================================================================== */
+
+.theme-doc-sidebar-container {
+  background-color: var(--pants-surface-1);
+  border-inline-end: 1px solid var(--pants-border);
+}
+
+.menu {
+  padding-block: 1.15rem 2.5rem;
+  padding-inline: 0.9rem;
+}
+
+.theme-doc-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.theme-doc-sidebar-menu .menu__list-item:not(:first-child) {
+  margin-block-start: 0;
+}
+
+/* Level-1 section headers (GETTING STARTED, USING PANTS, PYTHON, etc.) */
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible {
+  border-radius: 0;
+  margin-block-end: 0.35rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover {
+  background: transparent;
+}
+
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  > .menu__link {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pants-text-muted);
+  padding-block: 0.1rem;
+  padding-inline: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  > .menu__link[href] {
+  cursor: pointer;
+}
+
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  > .menu__link[href]:is(:hover, .menu__link--active) {
+  color: var(--ifm-color-primary);
+}
+
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  > .menu__caret {
+  padding: 0.2rem 0.3rem;
+  color: var(--pants-text-muted);
+  border-radius: 0.3rem;
+}
+
+.theme-doc-sidebar-item-category-level-1
+  > .menu__list-item-collapsible
+  > .menu__caret:hover {
+  background-color: var(--ifm-menu-color-background-hover);
+  color: var(--pants-text-primary);
+}
+
+/* Continuous vertical guide rail under each Level-1 section */
+.theme-doc-sidebar-item-category-level-1 > .menu__list {
+  border-inline-start: 1px solid var(--pants-border);
+  margin-inline-start: 0.15rem;
+  padding-inline-start: 0;
+}
+
+/* Level-2 direct links (majority of docs links; min-block-size >= 24px target) */
+.theme-doc-sidebar-item-link-level-2 > .menu__link {
+  display: flex;
+  align-items: center;
+  min-block-size: 1.75rem;
+  font-size: 0.84rem;
+  line-height: 1.38;
+  color: var(--pants-text-secondary);
+  padding-block: 0.25rem;
+  padding-inline: 0.85rem 0.6rem;
+  margin-inline-start: -1px;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+  border-start-end-radius: 0.35rem;
+  border-end-end-radius: 0.35rem;
+  background: transparent;
+  transition:
+    color 130ms ease,
+    border-color 130ms ease,
+    background-color 130ms ease;
+}
+
+.theme-doc-sidebar-item-link-level-2
+  > .menu__link:hover:not(.menu__link--active) {
+  color: var(--pants-text-primary);
+  border-inline-start-color: var(--pants-border-strong);
+  background: transparent;
+}
+
+.theme-doc-sidebar-item-link-level-2 > .menu__link--active {
+  color: var(--ifm-color-primary);
+  border-inline-start-color: var(--ifm-color-primary);
+  background-color: var(--pants-accent-soft);
+  font-weight: 600;
+}
+
+/* Level-2 nested subcategories (e.g. Key concepts, Python overview, Goals) */
+.theme-doc-sidebar-item-category-level-2 {
+  margin-block: 0.5rem 0.15rem;
+}
+
+.theme-doc-sidebar-item-category-level-2:first-child {
+  margin-block-start: 0.1rem;
+}
+
+.theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible:hover {
+  background: transparent;
+}
+
+.theme-doc-sidebar-item-category-level-2
+  > .menu__list-item-collapsible
+  > .menu__link {
+  display: flex;
+  align-items: center;
+  min-block-size: 1.75rem;
+  font-size: 0.815rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--pants-text-primary);
+  padding-block: 0.24rem;
+  padding-inline: 0.85rem 0.6rem;
+  margin-inline-start: -1px;
+  border-inline-start: 2px solid transparent;
+  border-radius: 0;
+  border-start-end-radius: 0.35rem;
+  border-end-end-radius: 0.35rem;
+  background: transparent;
+}
+
+.theme-doc-sidebar-item-category-level-2
+  > .menu__list-item-collapsible
+  > .menu__link[href]:hover:not(.menu__link--active) {
+  color: var(--ifm-color-primary);
+  border-inline-start-color: var(--pants-border-strong);
+}
+
+.theme-doc-sidebar-item-category-level-2
+  > .menu__list-item-collapsible
+  > .menu__link[href].menu__link--active {
+  color: var(--ifm-color-primary);
+  border-inline-start-color: var(--ifm-color-primary);
+  background-color: var(--pants-accent-soft);
+}
+
+/* Level-3+ nested links inside subcategories */
+.theme-doc-sidebar-item-category-level-2 > .menu__list {
+  border-inline-start: none;
+  margin-inline-start: 0;
+  padding-inline-start: 0.75rem;
+  margin-block-start: 0.05rem;
+}
+
+:is(.theme-doc-sidebar-item-link-level-3, .theme-doc-sidebar-item-link-level-4)
+  > .menu__link,
+.theme-doc-sidebar-item-category-level-3
+  > .menu__list-item-collapsible
+  > .menu__link {
+  display: flex;
+  align-items: center;
+  min-block-size: 1.7rem;
+  font-size: 0.82rem;
+  line-height: 1.38;
+  color: var(--pants-text-secondary);
+  padding-block: 0.22rem;
+  padding-inline: 0.75rem 0.55rem;
+  border-radius: 0.35rem;
+  background: transparent;
+  transition:
+    color 130ms ease,
+    background-color 130ms ease;
+}
+
+:is(.theme-doc-sidebar-item-link-level-3, .theme-doc-sidebar-item-link-level-4)
+  > .menu__link:hover:not(.menu__link--active) {
+  color: var(--pants-text-primary);
+  background-color: var(--ifm-menu-color-background-hover);
+}
+
+:is(.theme-doc-sidebar-item-link-level-3, .theme-doc-sidebar-item-link-level-4)
+  > .menu__link--active {
+  color: var(--ifm-color-primary);
+  background-color: var(--pants-accent-soft);
+  font-weight: 600;
+}
+
+/* Top-level standalone links (e.g. Global options, bottom cross-sidebar refs) */
+.theme-doc-sidebar-item-link-level-1 > .menu__link {
+  display: flex;
+  align-items: center;
+  min-block-size: 1.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--pants-text-secondary);
+  padding-block: 0.28rem;
+  padding-inline: 0.55rem;
+  border-radius: 0.375rem;
+}
+
+.theme-doc-sidebar-item-link-level-1
+  > .menu__link:hover:not(.menu__link--active) {
+  color: var(--ifm-color-primary);
+  background-color: var(--ifm-menu-color-background-hover);
+}
+
+.theme-doc-sidebar-item-link-level-1 > .menu__link--active {
+  color: var(--ifm-color-primary);
+  background-color: var(--pants-accent-soft);
+  font-weight: 600;
+}
+
+/* Bump touch target sizes comfortably on touch / coarse pointer devices */
+@media (pointer: coarse) {
+  .theme-doc-sidebar-menu .menu__link {
+    min-block-size: 2.5rem;
+    padding-block: 0.45rem;
+  }
+
+  .navbar .DocSearch-Button {
+    min-block-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) and (pointer: coarse) {
+  .navbar .DocSearch-Button {
+    min-inline-size: 2.5rem;
+  }
+}
+
+.sidebar-divider {
+  border: none;
+  border-block-start: 1px solid var(--pants-border);
+  margin-block: 0.25rem;
+  margin-inline: 0;
+}
+
+/* Right Table of Contents */
+.table-of-contents {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border-inline-start: 1px solid var(--pants-border);
+}
+
+.table-of-contents__link {
+  color: var(--pants-text-secondary);
+  transition: color 140ms ease;
+}
+
+.table-of-contents__link:is(.table-of-contents__link--active, :hover) {
+  color: var(--ifm-color-primary);
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+/* ==========================================================================
+ * Markdown Prose, Code, Tables, Admonitions, Cards
+ * ========================================================================== */
+
+.markdown {
+  overflow-wrap: break-word;
+}
+
+.markdown :is(h1, h2, h3, h4) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.markdown h1:first-child,
+article header h1 {
+  --ifm-h1-font-size: clamp(1.75rem, 1.55rem + 0.8vw, 2.1rem);
+  font-size: var(--ifm-h1-font-size);
+  line-height: 1.22;
+  margin-block-end: 1rem;
+}
+
+.markdown h2 {
+  margin-block-start: 2.2rem;
+}
+
+.markdown h3 {
+  margin-block-start: 1.6rem;
+}
+
+.markdown :is(p, blockquote) {
+  text-wrap: pretty;
+}
+
+/* Cap long-form prose line length (~72ch) while letting tables & code use full width */
+.markdown > :is(p, ul, ol, blockquote) {
+  max-inline-size: 72ch;
+}
+
+.markdown a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.markdown hr {
+  background-color: var(--pants-border);
+  height: 1px;
+}
+
+/* Inline code pills */
+:not(pre) > code {
+  background-color: var(--pants-code-inline-bg);
+  border: 1px solid var(--pants-code-inline-border);
+  color: var(--pants-text-primary);
+  font-weight: 450;
+}
+
+a > code {
+  color: var(--ifm-color-primary);
+  border-color: var(--pants-accent-border);
+  background-color: var(--pants-accent-soft);
+}
+
+/* Dark-surface code blocks keep dark scrollbars & controls even in light mode */
+.theme-code-block {
+  color-scheme: only dark;
+  accent-color: #55acee;
+  border-radius: 0.625rem;
+  border: 1px solid var(--pants-border);
+  box-shadow: var(--pants-shadow-sm);
+  overflow: hidden;
+}
+
+/* Tables — keep Infima's horizontal scroll wrapper for 320px mobile reflow */
+.markdown table {
+  max-inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.markdown table th {
+  font-weight: 600;
+  text-align: start;
+  text-wrap: balance;
+  color: var(--pants-text-primary);
+  border-block-end: 2px solid var(--pants-border-strong);
+}
+
+.markdown table :is(td, th) {
+  padding-block: 0.65rem;
+  padding-inline: 0.85rem;
+  border-color: var(--pants-border);
+}
+
+/* Blockquotes */
+.markdown blockquote {
+  border-inline-start: 3px solid var(--ifm-color-primary);
+  background-color: var(--pants-surface-1);
+  border-radius: 0;
+  border-start-end-radius: 0.5rem;
+  border-end-end-radius: 0.5rem;
+  padding-block: 0.85rem;
+  padding-inline: 1.15rem;
+  color: var(--pants-text-secondary);
+}
+
+/* Admonitions */
+.theme-admonition {
+  border: 1px solid var(--pants-border);
+  border-inline-start-width: 4px;
+  border-radius: 0.5rem;
+  box-shadow: none;
+}
+
+/* Breadcrumbs */
+.breadcrumbs__link {
+  border-radius: 0.375rem;
+  font-size: 0.82rem;
+  color: var(--pants-text-secondary);
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background-color: var(--pants-accent-soft);
+  color: var(--ifm-color-primary);
+  font-weight: 500;
+}
+
+/* Pagination cards */
+.pagination-nav__link {
+  border: 1px solid var(--pants-border);
+  border-radius: 0.625rem;
+  background-color: var(--pants-surface-0);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--pants-surface-1);
+}
+
+.pagination-nav__sublabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pants-text-muted);
+}
+
+/* Generated-index cards (Goals, Subsystems, Targets, etc.) */
+.card {
+  background-color: var(--pants-surface-0);
+  border: 1px solid var(--pants-border);
+  border-radius: 0.625rem;
+  box-shadow: var(--pants-shadow-sm);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+a.card:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--pants-shadow-md);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      translate 150ms ease;
+  }
+
+  a.card:hover {
+    translate: 0 -1px;
+  }
+}
+
+/* Buttons */
+.button {
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+/* ==========================================================================
+ * Footer
+ * ========================================================================== */
+
+.footer--dark {
+  color-scheme: only dark;
+  accent-color: #55acee;
+  --ifm-footer-background-color: #0b1120;
+  --ifm-footer-color: #94a3b8;
+  --ifm-footer-link-color: #cbd5e1;
+  --ifm-footer-link-hover-color: #ffffff;
+  --ifm-footer-title-color: #f8fafc;
+  border-block-start: 1px solid #1e293b;
+  padding-block: 3rem 2.25rem;
+  padding-inline: 0;
+}
+
+.footer__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-block-end: 0.85rem;
+}
+
+.footer__link-item {
+  font-size: 0.88rem;
+  line-height: 2;
+}
+
+.footer__copyright {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid rgba(148, 163, 184, 0.16);
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+ * Forced Colors Mode (Windows High Contrast)
+ * ========================================================================== */
+
+@media (forced-colors: active) {
+  .theme-doc-sidebar-item-link-level-2 > .menu__link--active,
+  .theme-doc-sidebar-item-category-level-2
+    > .menu__list-item-collapsible
+    > .menu__link[href].menu__link--active {
+    border-inline-start-color: Highlight;
+  }
+
+  .card,
+  .pagination-nav__link,
+  .theme-admonition,
+  .navbar .DocSearch-Button,
+  .navbar .DocSearch-Button-Key,
+  .DocSearch-Modal,
+  .DocSearch-Commands-Key {
+    border-color: CanvasText;
+  }
+
+  a.card:hover,
+  .pagination-nav__link:hover,
+  .navbar .DocSearch-Button:hover,
+  .DocSearch-Hit[aria-selected="true"] a {
+    border-color: Highlight;
+  }
+}
+
+/* ==========================================================================
+ * Shared Existing Helpers & Announcement Bar
+ * ========================================================================== */
+
 figcaption {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--pants-text-muted);
   text-align: center;
-  padding-bottom: 1rem;
+  padding-block: 0.4rem 1rem;
 }
 
 .color--primary {
@@ -39,17 +1085,17 @@ figcaption {
 
 /* Announcement Bar styling */
 div[class*="AnnouncementBar" i] {
-  /* Make the announcement text more prominent. */
-  font-size: 24px !important;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 div[class*="AnnouncementBar" i] a {
-  /* Default link style does not use a different color. */
   color: var(--ifm-link-color);
-  text-decoration: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 div[class*="AnnouncementBar" i] a:hover {
   color: var(--ifm-link-color);
-  text-decoration: underline;
+  opacity: 0.85;
 }

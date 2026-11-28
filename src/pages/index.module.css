@@ -1,16 +1,598 @@
-.main-wrapper > main {
-  margin: 0 0 0 0;
+/* ==========================================================================
+ * Pantsbuild Homepage — Pure Vanilla CSS Modules (Light & Dark Mode)
+ * ========================================================================== */
+
+.sectionInner {
+  max-inline-size: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
-.heroBanner {
-  padding: 4rem 0;
-  /*text-align: center;*/
+.sectionHeader {
+  text-align: center;
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  margin-block-end: 2.75rem;
+}
+
+.sectionEyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ifm-color-primary);
+}
+
+.sectionHeading {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--pants-text-primary);
+}
+
+.sectionLead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--pants-text-secondary);
+}
+
+/* ==========================================================================
+ * Hero
+ * ========================================================================== */
+
+.hero {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
+  padding-block: clamp(3.25rem, 2.5rem + 3vw, 5.25rem)
+    clamp(2.75rem, 2.2rem + 2vw, 4.25rem);
+  padding-inline: 1.5rem;
+  background:
+    radial-gradient(
+      ellipse 75% 55% at 50% -10%,
+      rgba(85, 172, 238, 0.16),
+      transparent 72%
+    ),
+    var(--pants-surface-0);
+  border-block-end: 1px solid var(--pants-border);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
+[data-theme="dark"] .hero {
+  background:
+    radial-gradient(
+      ellipse 75% 55% at 50% -10%,
+      rgba(85, 172, 238, 0.2),
+      transparent 70%
+    ),
+    var(--pants-surface-0);
+}
+
+.heroInner {
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.heroLockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.heroLogo {
+  display: block;
+  inline-size: 5.25rem;
+  block-size: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 8px 18px rgba(11, 107, 203, 0.22));
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2.15rem, 1.5rem + 2.6vw, 3.6rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--pants-text-primary);
+}
+
+.heroAccent {
+  color: var(--ifm-color-primary);
+}
+
+.heroSubtitle {
+  margin-block: 1.25rem 0;
+  margin-inline: auto;
+  max-inline-size: 40rem;
+  font-size: clamp(1.02rem, 0.96rem + 0.35vw, 1.2rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+  color: var(--pants-text-secondary);
+}
+
+.heroCtas {
+  margin-block-start: 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.primaryCta,
+.secondaryCta,
+.ghostCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding-block: 0.6rem;
+  padding-inline: 1.35rem;
+  border-radius: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.primaryCta {
+  background-color: var(--ifm-color-primary);
+  color: #ffffff;
+  border: 1px solid var(--ifm-color-primary);
+  box-shadow: 0 4px 14px rgba(11, 107, 203, 0.24);
+}
+
+.primaryCta:hover {
+  background-color: var(--ifm-color-primary-dark);
+  border-color: var(--ifm-color-primary-dark);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+[data-theme="dark"] .primaryCta {
+  color: #0b1120;
+  box-shadow: 0 4px 16px rgba(85, 172, 238, 0.22);
+}
+
+[data-theme="dark"] .primaryCta:hover {
+  color: #0b1120;
+}
+
+.secondaryCta {
+  background-color: var(--pants-surface-0);
+  color: var(--pants-text-primary);
+  border: 1px solid var(--pants-border-strong);
+}
+
+.secondaryCta:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  background-color: var(--pants-surface-1);
+  text-decoration: none;
+}
+
+.ghostCta {
+  color: var(--pants-text-secondary);
+  padding-inline: 0.75rem;
+}
+
+.ghostCta:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* Language quick-jump pills */
+.langNav {
+  margin-block-start: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.langLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pants-text-muted);
+}
+
+.langList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.langPill {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding-block: 0.25rem;
+  padding-inline: 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--pants-border);
+  background-color: var(--pants-surface-1);
+  color: var(--pants-text-secondary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.langPill:hover {
+  border-color: var(--ifm-color-primary);
+  background-color: var(--pants-accent-soft);
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+ * Trusted By Strip
+ * ========================================================================== */
+
+.trustSection {
+  padding-block: 2.5rem;
+  background-color: var(--pants-surface-1);
+  border-block-end: 1px solid var(--pants-border);
+}
+
+/* ==========================================================================
+ * Bento Feature Showcase
+ * ========================================================================== */
+
+.bentoSection {
+  padding-block: clamp(3.5rem, 2.8rem + 2.5vw, 5.5rem);
+  background-color: var(--pants-surface-0);
+  border-block-end: 1px solid var(--pants-border);
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.bentoCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-inline-size: 0;
+  padding: 1.6rem;
+  border-radius: 0.9rem;
+  background-color: var(--pants-surface-1);
+  border: 1px solid var(--pants-border);
+  box-shadow: var(--pants-shadow-sm);
+}
+
+.bentoWide {
+  grid-column: span 2;
+}
+
+.bentoText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bentoTitle {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--pants-text-primary);
+}
+
+.bentoBody {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: var(--pants-text-secondary);
+}
+
+.bentoMedia {
+  min-inline-size: 0;
+}
+
+.bentoMedia :global(.theme-code-block) {
+  margin-block-end: 0;
+}
+
+.pillHighlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pillHighlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--pants-surface-0);
+  border: 1px solid var(--pants-border);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--pants-text-primary);
+}
+
+.pillHighlights li::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--ifm-color-primary);
+  flex: none;
+}
+
+@media (max-width: 996px) {
+  .bentoGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bentoWide {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
+ * Choose Your Path (Subgrid-aligned Diátaxis cards)
+ * ========================================================================== */
+
+.pathSection {
+  padding-block: clamp(3.5rem, 2.8rem + 2.5vw, 5.25rem);
+  background-color: var(--pants-surface-1);
+  border-block-end: 1px solid var(--pants-border);
+}
+
+.pathGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 1.15rem;
+}
+
+.pathCard {
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 0.65rem;
+  padding: 1.5rem;
+  border-radius: 0.85rem;
+  background-color: var(--pants-surface-0);
+  border: 1px solid var(--pants-border);
+  box-shadow: var(--pants-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pathCard:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--pants-shadow-md);
+  text-decoration: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pathCard {
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      translate 150ms ease;
+  }
+
+  .pathCard:hover {
+    translate: 0 -2px;
+  }
+}
+
+.pathTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pathIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 0.6rem;
+  background-color: var(--pants-accent-soft);
+  color: var(--ifm-color-primary);
+  flex: none;
+}
+
+.pathEyebrow {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pants-text-muted);
+}
+
+.pathTitle {
+  margin: 0.25rem 0 0;
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  color: var(--pants-text-primary);
+}
+
+.pathDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--pants-text-secondary);
+}
+
+.pathCta {
+  margin-block-start: 0.4rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+/* ==========================================================================
+ * Community & Sponsors
+ * ========================================================================== */
+
+.communitySection {
+  padding-block: clamp(3.5rem, 2.8rem + 2.5vw, 5.25rem);
+  background-color: var(--pants-surface-0);
+}
+
+.communityGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 1.15rem;
+}
+
+.communityCard {
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 0.6rem;
+  padding: 1.45rem;
+  border-radius: 0.85rem;
+  background-color: var(--pants-surface-1);
+  border: 1px solid var(--pants-border);
+}
+
+.communityTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  color: var(--pants-text-primary);
+}
+
+.communityDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--pants-text-secondary);
+}
+
+.communityLink {
+  margin-block-start: 0.35rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.sponsorsBar {
+  margin-block-start: 3.25rem;
+  padding: 1.75rem;
+  border-radius: 0.9rem;
+  background-color: var(--pants-surface-1);
+  border: 1px solid var(--pants-border);
+}
+
+.sponsorsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-block-end: 1.25rem;
+}
+
+.sponsorsLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pants-text-muted);
+}
+
+.sponsorsLink {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.sponsorsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.85rem;
+}
+
+.sponsorCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 4.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.65rem;
+  background-color: #ffffff;
+  border: 1px solid var(--pants-border);
+  transition: border-color 140ms ease;
+}
+
+.sponsorCard:hover {
+  border-color: var(--ifm-color-primary);
+}
+
+[data-theme="dark"] .sponsorCard {
+  background-color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.sponsorLogo {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+}
+
+@media (forced-colors: active) {
+  .bentoCard,
+  .pathCard,
+  .communityCard,
+  .sponsorsBar,
+  .sponsorCard,
+  .langPill,
+  .pillHighlights li {
+    border-color: CanvasText;
+  }
+
+  .pathCard:hover,
+  .langPill:hover,
+  .sponsorCard:hover {
+    border-color: Highlight;
   }
 }

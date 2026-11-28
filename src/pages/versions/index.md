@@ -2,11 +2,14 @@
 
 ## Current Versions
 
-| Pants version | Docs                                              | Changelog                                                                       | Highlights                                                     |
-| :------------ | :------------------------------------------------ | :------------------------------------------------------------------------------ | :------------------------------------------------------------- |
-| 2.30          | [/2.30](/2.30/docs/introduction/welcome-to-pants) | [2.30.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.30.x.md) | [Blog: Pants 2.30.0 is released!](/blog/2025/12/10/pants-2-30) |
-| 2.29          | [/2.29](/2.29/docs/introduction/welcome-to-pants) | [2.29.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.29.x.md) | [Blog: Pants 2.29.0 is released!](/blog/2025/10/03/pants-2-29) |
-| 2.28          | [/2.28](/2.28/docs/introduction/welcome-to-pants) | [2.28.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.28.x.md) | [Blog: Pants 2.28.0 is released!](/blog/2025/09/08/pants-2-28) |
+| Pants version | Docs                                                  | Changelog                                                                       | Highlights                                                     |
+| :------------ | :---------------------------------------------------- | :------------------------------------------------------------------------------ | :------------------------------------------------------------- |
+| 2.33          | [/stable](/stable/docs/introduction/welcome-to-pants) | [2.33.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.33.x.md) | [Blog: Pants 2.33.0 is released!](/blog/2026/07/31/pants-2-33) |
+| 2.32          | [/2.32](/2.32/docs/introduction/welcome-to-pants)     | [2.32.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.32.x.md) | [Blog: Pants 2.32.0 is released!](/blog/2026/05/28/pants-2-32) |
+| 2.31          | [/2.31](/2.31/docs/introduction/welcome-to-pants)     | [2.31.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.31.x.md) | [Blog: Pants 2.31.0 is released!](/blog/2026/02/19/pants-2-31) |
+| 2.30          | [/2.30](/2.30/docs/introduction/welcome-to-pants)     | [2.30.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.30.x.md) | [Blog: Pants 2.30.0 is released!](/blog/2025/12/10/pants-2-30) |
+| 2.29          | [/2.29](/2.29/docs/introduction/welcome-to-pants)     | [2.29.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.29.x.md) | [Blog: Pants 2.29.0 is released!](/blog/2025/10/03/pants-2-29) |
+| 2.28          | [/2.28](/2.28/docs/introduction/welcome-to-pants)     | [2.28.x.md](https://github.com/pantsbuild/pants/blob/main/docs/notes/2.28.x.md) | [Blog: Pants 2.28.0 is released!](/blog/2025/09/08/pants-2-28) |
 
 ## Archived Versions (Not maintained anymore)
 

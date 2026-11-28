@@ -1,0 +1,56 @@
+.sponsorList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-block: 1.25rem 2.25rem;
+}
+
+.sponsorEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.35rem;
+  border-radius: 0.75rem;
+  background-color: var(--pants-surface-1);
+  border: 1px solid var(--pants-border);
+}
+
+.logoFrame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-inline-size: 12rem;
+  max-inline-size: 18rem;
+  block-size: 5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.55rem;
+  background-color: #ffffff;
+  border: 1px solid var(--pants-border);
+}
+
+[data-theme="dark"] .logoFrame {
+  background-color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.logoImg {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+}
+
+.sponsorBody {
+  margin: 0;
+  color: var(--pants-text-secondary);
+}
+
+@media (forced-colors: active) {
+  .sponsorEntry,
+  .logoFrame {
+    border-color: CanvasText;
+  }
+}

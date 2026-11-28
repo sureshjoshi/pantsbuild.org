@@ -1,7 +1,277 @@
-.options > h3 > code {
+/* ==========================================================================
+ * Pantsbuild Reference Components — Quiet, Typography-First Reference Layout
+ * ========================================================================== */
+
+.options > :is(h2, h3) {
+  margin-block: 1.75rem 0.5rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.options > :is(h2, h3) > code {
+  color: var(--pants-reference-option-repr);
+  font-weight: 650;
+  font-size: 0.96em;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Flat hairline-separated reference entry (no nested card chrome) */
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-inline-size: 0;
+  padding-block-end: 1.4rem;
+  margin-block: 0.2rem 1.4rem;
+  border-block-end: 1px solid var(--pants-border);
+}
+
+/* Compact CLI / Env lines — always in DOM for Ctrl+F, no inner box */
+.invocationList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.invocationRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.invocationLabel {
+  flex: none;
+  inline-size: 2.3rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pants-text-muted);
+}
+
+.invocationValue {
+  min-inline-size: 0;
+}
+
+.invocationCode {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--pants-text-primary);
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* Quiet borderless icon copy trigger (meets >=24px target size without button clutter) */
+.copyIconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-block-size: 1.6rem;
+  min-inline-size: 1.6rem;
+  padding: 0.2rem;
+  border-radius: 0.35rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pants-text-muted);
+  cursor: pointer;
+  transition:
+    color 130ms ease,
+    background-color 130ms ease,
+    border-color 130ms ease;
+}
+
+.copyIconBtn:hover {
+  color: var(--ifm-color-primary);
+  background-color: var(--pants-surface-1);
+  border-color: var(--pants-border);
+}
+
+.copyIconBtnCopied {
+  color: var(--ifm-color-primary);
+}
+
+/* CodeBlock wrapper inside reference entries */
+.codeWrap {
+  min-inline-size: 0;
+  margin-block: 0.15rem;
+}
+
+.codeWrap :global(.theme-code-block) {
+  margin-block: 0;
+}
+
+/* Quiet inline metadata row (Type, Required, Default, One of, Backend) */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.15rem;
+  font-size: 0.85rem;
+  color: var(--pants-text-secondary);
+}
+
+.metaItem {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+
+.metaKey {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pants-text-muted);
+}
+
+.metaCode {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.81rem;
+  overflow-wrap: anywhere;
+}
+
+.typeCode {
   color: var(--pants-reference-option-repr);
 }
 
-.options > h2 > code {
-  color: var(--pants-reference-option-repr);
+.requiredBadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding-block: 0.08rem;
+  padding-inline: 0.45rem;
+  border-radius: 0.35rem;
+  color: #9a3412;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+[data-theme="dark"] .requiredBadge {
+  color: #fdba74;
+  background-color: rgba(234, 88, 12, 0.16);
+  border-color: rgba(251, 146, 60, 0.35);
+}
+
+.choicesList {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+}
+
+.multilineDefault {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.defaultPre {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.45rem;
+  background-color: var(--pants-surface-1);
+  border: 1px solid var(--pants-border);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  color: var(--pants-text-primary);
+}
+
+/* Understated deprecation notice (left accent bar, calm neutral tint) */
+.deprecationBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0 0.45rem 0.45rem 0;
+  background-color: rgba(217, 119, 6, 0.07);
+  border-inline-start: 3px solid #d97706;
+  color: var(--pants-text-primary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+[data-theme="dark"] .deprecationBox {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-inline-start-color: #f59e0b;
+}
+
+.deprecationTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+  color: #92400e;
+}
+
+[data-theme="dark"] .deprecationTitle {
+  color: #fcd34d;
+}
+
+.deprecationHint {
+  margin: 0;
+  color: var(--pants-text-secondary);
+}
+
+/* Prose body */
+.body {
+  min-inline-size: 0;
+  color: var(--pants-text-primary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.body > :first-child {
+  margin-block-start: 0;
+}
+
+.body > :last-child {
+  margin-block-end: 0;
+}
+
+/* Quiet environment override note */
+.envOverride {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--pants-text-muted);
+}
+
+.srOnly {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .copyIconBtn {
+    min-block-size: 2.25rem;
+    min-inline-size: 2.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .requiredBadge,
+  .deprecationBox,
+  .defaultPre {
+    border: 1px solid CanvasText;
+  }
 }
